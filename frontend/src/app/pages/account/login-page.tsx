@@ -75,6 +75,11 @@ export default function LoginPage() {
           ? err.message
           : "Unable to log in. Please try again.",
       );
+    } finally {
+      setForm((prev) => ({
+        ...prev,
+        password: "",
+      }));
     }
   };
   const inputStyle = [

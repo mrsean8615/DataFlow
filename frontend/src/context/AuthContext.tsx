@@ -21,6 +21,7 @@ type AuthContextType = {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isInitializing: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 };
@@ -34,9 +35,11 @@ type AuthContextProviderProps = {
 export function AuthContextProvider({ children }: AuthContextProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(true);
 
   const isAuthenticated = user !== null;
 
+  // Restore authentication when the app starts
   useEffect(() => {
     const restoreAuth = async () => {
       try {
@@ -49,20 +52,25 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
       } catch (error) {
         console.error("Error restoring authentication:", error);
       } finally {
-        setIsLoading(false);
+        setIsInitializing(false);
       }
     };
 
     restoreAuth();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  // Login
+  const login = async (email: string, password: string): Promise<void> => {
     setIsLoading(true);
 
     try {
       const result = await loginUser(email, password);
+
+      // Check backend return code
       if (result.returnCode !== 0) {
-        throw new Error(result.returnMessage);
+        throw new Error(
+          result.returnMessage?.trim() || "Invalid email or password.",
+        );
       }
 
       const loggedInUser: User = {
@@ -75,9 +83,10 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
 
       await saveToken(result.token);
       await saveUser(loggedInUser);
+
       setUser(loggedInUser);
     } catch (error) {
-      throw error instanceof Error
+      throw error instanceof Error && error.message.trim()
         ? error
         : new Error("Unable to log in. Please try again.");
     } finally {
@@ -85,6 +94,7 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
     }
   };
 
+  // Logout
   const logout = async () => {
     await removeToken();
     await removeUser();
@@ -97,6 +107,7 @@ export function AuthContextProvider({ children }: AuthContextProviderProps) {
         user,
         isAuthenticated,
         isLoading,
+        isInitializing,
         login,
         logout,
       }}

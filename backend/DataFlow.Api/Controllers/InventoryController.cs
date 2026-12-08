@@ -63,4 +63,46 @@ public class InventoryController : ControllerBase
             return StatusCode(500, "An error occurred while retrieving inventory data.");
         }
     }
+
+    [HttpPost("GetInventoryDetails")]
+    public async Task<ActionResult<GetInventoryOutput>> GetInventoryDetails([FromBody] GetInventoryDetailsInput input)
+    {
+        try
+        {
+            var result = await _inventoryLogic.GetInventoryDetails(input);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            await _logger.LogEventAsync(new EventLog
+            {
+                eventType = "ERROR",
+                className = nameof(InventoryController),
+                methodName = nameof(GetInventoryDetails),
+                eventData = ex
+            });
+            return StatusCode(500, "An error occurred while retrieving inventory data.");
+        }
+    }
+
+    [HttpPost("UpdateInventoryItem")]
+    public async Task<ActionResult<BaseOutputEntity>> UpdateInventoryItem([FromBody] UpdateInventoryInput input)
+    {
+        try
+        {
+            var result = await _inventoryLogic.UpdateInventoryItem(input);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            await _logger.LogEventAsync(new EventLog
+            {
+                eventType = "ERROR",
+                className = nameof(InventoryController),
+                methodName = nameof(GetInventoryDetails),
+                eventData = ex
+            });
+            return StatusCode(500, "An error occurred while retrieving inventory data.");
+        }
+    }
 }

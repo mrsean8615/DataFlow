@@ -25,3 +25,12 @@ export type InventoryItemInput = {
   reorderLevel: number;
   location?: string;
 };
+
+export type UpdateInventoryInput = {
+  inventoryID: number;
+  name: string;
+  quantity: number;
+  reorderLevel: number;
+  description: string | null;
+  location: string | null;
+};

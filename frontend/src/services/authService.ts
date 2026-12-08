@@ -12,7 +12,7 @@ export async function loginUser(
   email: string,
   password: string,
 ): Promise<LoginResponse> {
-  const demoMode = useDemoData(true);
+  const demoMode = await useDemoData(true);
 
   if (demoMode) {
     const user = demoUsers.find(
@@ -54,7 +54,7 @@ export async function loginUser(
 }
 
 export async function GetUsers(requester: number): Promise<GetUsersOutput> {
-  const demoData = useDemoData(demoUsers);
+  const demoData = await useDemoData(demoUsers);
   if (demoData) {
     return {
       returnCode: 0,

@@ -34,7 +34,7 @@ public class InventoryLogic : IInventoryLogic
         }
     }
 
-        public async Task<BaseOutputEntity> AddInventoryItem(AddInventoryItemInput input)
+    public async Task<BaseOutputEntity> AddInventoryItem(AddInventoryItemInput input)
     {   
         try {
 
@@ -47,6 +47,44 @@ public class InventoryLogic : IInventoryLogic
                 eventType = "ERROR",
                 className = nameof(InventoryLogic),
                 methodName = nameof(AddInventoryItem),
+                eventData = ex
+            });
+            throw;
+        }
+    }
+
+    public async Task<GetInventoryOutput> GetInventoryDetails(GetInventoryDetailsInput input)
+    {   
+        try {
+
+            return await _inventoryRepository.GetInventoryDetails(input);
+        }
+        catch (Exception ex)
+        {
+            await _logger.LogEventAsync(new EventLog
+            {
+                eventType = "ERROR",
+                className = nameof(InventoryLogic),
+                methodName = nameof(GetInventoryDetails),
+                eventData = ex
+            });
+            throw;
+        }
+    }
+
+    public async Task<BaseOutputEntity> UpdateInventoryItem(UpdateInventoryInput input)
+    {   
+        try {
+
+            return await _inventoryRepository.UpdateInventoryItem(input);
+        }
+        catch (Exception ex)
+        {
+            await _logger.LogEventAsync(new EventLog
+            {
+                eventType = "ERROR",
+                className = nameof(InventoryLogic),
+                methodName = nameof(GetInventoryDetails),
                 eventData = ex
             });
             throw;

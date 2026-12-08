@@ -35,6 +35,7 @@ import LoginPage from "../pages/account/login-page";
 import { ActivityIndicator } from "react-native";
 import AdminPage from "../pages/admin/admin-page";
 import CreateUserPage from "../pages/admin/create-user-page";
+import { useState } from "react";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -329,10 +330,12 @@ function MainDrawer() {
 }
 
 export default function AppNavigator() {
-  const { isAuthenticated, isLoading } = useAuth();
-  if (isLoading) {
+  const { isAuthenticated, isInitializing } = useAuth();
+
+  if (isInitializing) {
     return <ActivityIndicator size="large" />;
   }
+
   return (
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       {!isAuthenticated ? (

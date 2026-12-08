@@ -7,7 +7,7 @@ export type RootStackParamList = {
   Inventory: undefined;
   AddItem: undefined;
   Profile: undefined;
-  InventoryDetails: { item: InventoryItem };
+  InventoryDetails: { inventoryID: number };
   Orders: undefined;
   Shipments: undefined;
   Login: undefined;

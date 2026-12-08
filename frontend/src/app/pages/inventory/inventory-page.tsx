@@ -16,7 +16,6 @@ import type { InventoryItem } from "@/types/inventoryType";
 
 import { GetInventory } from "@/services/inventoryService";
 
-import ScreenTitle from "@/components/general/ScreenTitle";
 import AddButton from "@/components/general/addButton";
 
 import InventorySummary from "@/app/pages/inventory/inventorySummary";
@@ -99,7 +98,11 @@ export default function InventoryPage() {
         renderItem={({ item }) => (
           <InventoryListItem
             item={item}
-            onPress={() => navigation.navigate("InventoryDetails", { item })}
+            onPress={() =>
+              navigation.navigate("InventoryDetails", {
+                inventoryID: item.inventoryID,
+              })
+            }
           />
         )}
         ListHeaderComponent={
@@ -116,6 +119,7 @@ export default function InventoryPage() {
               <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 Products
               </Text>
+
               <Text
                 style={[styles.resultCount, { color: colors.textSecondary }]}
               >
