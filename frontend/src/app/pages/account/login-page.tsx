@@ -200,7 +200,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    justifyContent: "center",
+    justifyContent: "space-between",
+    padding: SPACING.lg,
   },
   content: {
     width: "100%",

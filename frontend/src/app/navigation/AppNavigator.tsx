@@ -29,13 +29,11 @@ import InventoryDetailsPage from "../pages/inventory/inventory-details-page";
 import AddItemPage from "../pages/add-item/add-item-page";
 import ProfilePage from "../pages/profile/profile-page";
 import ShipmentsPage from "../pages/shipments/shipments-page";
-import OrdersPage from "../pages/orders/orders-page";
 import SettingsPage from "../pages/settings/settings-page";
 import LoginPage from "../pages/account/login-page";
 import { ActivityIndicator } from "react-native";
 import AdminPage from "../pages/admin/admin-page";
 import CreateUserPage from "../pages/admin/create-user-page";
-import { useState } from "react";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -87,14 +85,6 @@ function ShipmentsScreen() {
   return (
     <MainLayout title="Shipments">
       <ShipmentsPage />
-    </MainLayout>
-  );
-}
-
-function OrdersScreen() {
-  return (
-    <MainLayout title="Orders">
-      <OrdersPage />
     </MainLayout>
   );
 }
@@ -156,14 +146,6 @@ function ShipmentsStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Shipments" component={ShipmentsScreen} />
-    </Stack.Navigator>
-  );
-}
-
-function OrdersStack() {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Orders" component={OrdersScreen} />
     </Stack.Navigator>
   );
 }
@@ -288,17 +270,6 @@ function MainTabs() {
         options={{
           title: "Shipments",
           tabBarIcon: ({ color, size }) => <Truck color={color} size={size} />,
-        }}
-      />
-
-      <Tab.Screen
-        name="OrdersTab"
-        component={OrdersStack}
-        options={{
-          title: "Orders",
-          tabBarIcon: ({ color, size }) => (
-            <ArrowLeftRight color={color} size={size} />
-          ),
         }}
       />
     </Tab.Navigator>

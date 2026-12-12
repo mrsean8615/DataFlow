@@ -8,7 +8,6 @@ export type RootStackParamList = {
   AddItem: undefined;
   Profile: undefined;
   InventoryDetails: { inventoryID: number };
-  Orders: undefined;
   Shipments: undefined;
   Login: undefined;
 };
@@ -17,7 +16,6 @@ export type MainTabParamList = {
   HomeTab: NavigatorScreenParams<HomeStackParamList> | undefined;
   InventoryTab: undefined;
   ShipmentsTab: undefined;
-  OrdersTab: undefined;
 };
 
 export type HomeStackParamList = {

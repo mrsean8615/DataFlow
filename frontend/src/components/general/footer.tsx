@@ -46,10 +46,6 @@ export default function Footer() {
       <Pressable onPress={() => navigation.navigate("Inventory")}>
         <ShelvingUnit size={36} color={COLORS.dark.text} />
       </Pressable>
-
-      <Pressable onPress={() => navigation.navigate("Orders")}>
-        <ArrowLeftRight size={36} color={COLORS.dark.text} />
-      </Pressable>
     </View>
   );
 }
